@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_inventory_record_user,nexus.inventory.record.user,model_nexus_inventory_record,group_nexus_inventory_user,1,1,1,0
+access_nexus_inventory_record_manager,nexus.inventory.record.manager,model_nexus_inventory_record,group_nexus_inventory_manager,1,1,1,1
+access_nexus_inventory_wizard_user,nexus_inventory.wizard.user,model_nexus_inventory_wizard,group_nexus_inventory_user,1,1,1,1

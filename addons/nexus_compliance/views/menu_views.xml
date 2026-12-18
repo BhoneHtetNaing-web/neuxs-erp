@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_compliance_root"
+              name="Nexus Compliance"
+              sequence="200"
+              groups="group_nexus_compliance_user"/>
+
+    <menuitem id="menu_nexus_compliance_records"
+              name="Records"
+              parent="menu_nexus_compliance_root"
+              action="action_nexus_compliance_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_compliance_wizard"
+              name="Batch Action"
+              parent="menu_nexus_compliance_root"
+              action="action_nexus_compliance_wizard"
+              sequence="20"
+              groups="group_nexus_compliance_manager"/>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nexus_communication_wizard_form" model="ir.ui.view">
+        <field name="name">nexus.communication.wizard.form</field>
+        <field name="model">nexus.communication.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nexus Communication Batch Action">
+                <group>
+                    <field name="action_type"/>
+                    <field name="notes"/>
+                </group>
+                <footer>
+                    <button name="action_execute" string="Execute" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nexus_communication_wizard" model="ir.actions.act_window">
+        <field name="name">Nexus Communication Batch Action</field>
+        <field name="res_model">nexus.communication.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_nexus_communication_record"/>
+    </record>
+</odoo>

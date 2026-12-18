@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_core_record_user,nexus.core.record.user,model_nexus_core_record,group_nexus_core_user,1,1,1,0
+access_nexus_core_record_manager,nexus.core.record.manager,model_nexus_core_record,group_nexus_core_manager,1,1,1,1
+access_nexus_core_wizard_user,nexus_core.wizard.user,model_nexus_core_wizard,group_nexus_core_user,1,1,1,1

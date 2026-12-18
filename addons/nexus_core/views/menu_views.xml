@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_core_root"
+              name="Nexus Core"
+              sequence="10"
+              groups="group_nexus_core_user"/>
+
+    <menuitem id="menu_nexus_core_records"
+              name="Records"
+              parent="menu_nexus_core_root"
+              action="action_nexus_core_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_core_wizard"
+              name="Batch Action"
+              parent="menu_nexus_core_root"
+              action="action_nexus_core_wizard"
+              sequence="20"
+              groups="group_nexus_core_manager"/>
+</odoo>

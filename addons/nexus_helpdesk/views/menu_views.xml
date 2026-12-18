@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_helpdesk_root"
+              name="Nexus Helpdesk"
+              sequence="130"
+              groups="group_nexus_helpdesk_user"/>
+
+    <menuitem id="menu_nexus_helpdesk_records"
+              name="Records"
+              parent="menu_nexus_helpdesk_root"
+              action="action_nexus_helpdesk_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_helpdesk_wizard"
+              name="Batch Action"
+              parent="menu_nexus_helpdesk_root"
+              action="action_nexus_helpdesk_wizard"
+              sequence="20"
+              groups="group_nexus_helpdesk_manager"/>
+</odoo>

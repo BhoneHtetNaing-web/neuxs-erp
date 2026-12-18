@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_training_root"
+              name="Nexus Training"
+              sequence="50"
+              groups="group_nexus_training_user"/>
+
+    <menuitem id="menu_nexus_training_records"
+              name="Records"
+              parent="menu_nexus_training_root"
+              action="action_nexus_training_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_training_wizard"
+              name="Batch Action"
+              parent="menu_nexus_training_root"
+              action="action_nexus_training_wizard"
+              sequence="20"
+              groups="group_nexus_training_manager"/>
+</odoo>

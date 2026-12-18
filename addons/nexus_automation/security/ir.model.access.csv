@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_automation_record_user,nexus.automation.record.user,model_nexus_automation_record,group_nexus_automation_user,1,1,1,0
+access_nexus_automation_record_manager,nexus.automation.record.manager,model_nexus_automation_record,group_nexus_automation_manager,1,1,1,1
+access_nexus_automation_wizard_user,nexus_automation.wizard.user,model_nexus_automation_wizard,group_nexus_automation_user,1,1,1,1

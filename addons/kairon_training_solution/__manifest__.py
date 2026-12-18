@@ -1,0 +1,26 @@
+{
+    "name": "KAIRON Training & Business Solutions",
+    "version": "19.0.1.2.0",
+    "category": "Services/Training",
+    "summary": "Manage corporate training programs, kits, POS, manufacturing, and sales integration",
+    "author": "KAIRON",
+    "license": "LGPL-3",
+    "depends": [
+        "base",
+        "mail",
+        "sale_management",
+        "account",
+        "stock",
+        "mrp",
+        "point_of_sale",
+        "kairon_business_unit",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/training_program_views.xml",
+        "views/sale_order_views.xml",
+        "views/account_move_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

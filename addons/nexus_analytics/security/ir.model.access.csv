@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_analytics_record_user,nexus.analytics.record.user,model_nexus_analytics_record,group_nexus_analytics_user,1,1,1,0
+access_nexus_analytics_record_manager,nexus.analytics.record.manager,model_nexus_analytics_record,group_nexus_analytics_manager,1,1,1,1
+access_nexus_analytics_wizard_user,nexus_analytics.wizard.user,model_nexus_analytics_wizard,group_nexus_analytics_user,1,1,1,1

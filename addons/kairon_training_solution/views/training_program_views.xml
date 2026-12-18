@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_kairon_training_program_list" model="ir.ui.view">
+        <field name="name">kairon.training.program.list</field>
+        <field name="model">kairon.training.program</field>
+        <field name="arch" type="xml">
+            <list string="Programs &amp; Solutions"
+                  decoration-success="state == 'open'"
+                  decoration-muted="state in ('completed', 'cancelled')">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="business_unit_id"/>
+                <field name="unit_type"/>
+                <field name="delivery_mode"/>
+                <field name="kit_product_id"/>
+                <field name="kit_qty_available"/>
+                <field name="base_price"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kairon_training_program_form" model="ir.ui.view">
+        <field name="name">kairon.training.program.form</field>
+        <field name="model">kairon.training.program</field>
+        <field name="arch" type="xml">
+            <form string="Program / Solution">
+                <header>
+                    <button name="action_open"
+                            type="object"
+                            string="Open"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+                    <button name="action_create_kit_mo"
+                            type="object"
+                            string="Produce Training Kits (MO)"
+                            class="btn-secondary"
+                            invisible="not kit_product_id"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+                    <button name="action_complete"
+                            type="object"
+                            string="Mark Completed"
+                            invisible="state != 'open'"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            invisible="state in ('completed', 'cancelled')"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+                    <button name="action_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            invisible="state == 'draft'"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,open,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_orders"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-dollar">
+                            <field name="sale_order_count" widget="statinfo" string="Sales Orders"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="e.g. Executive Leadership &amp; Odoo ERP Workshop"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Program Details">
+                            <field name="code"/>
+                            <field name="business_unit_id"/>
+                            <field name="unit_type"/>
+                            <field name="delivery_mode"/>
+                        </group>
+                        <group string="Schedule &amp; Pricing">
+                            <field name="duration_days"/>
+                            <field name="base_price"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="ERP Integration (Kit, MRP &amp; POS)">
+                            <group>
+                                <group string="Inventory &amp; Manufacturing">
+                                    <field name="kit_product_id"/>
+                                    <field name="bom_id"/>
+                                    <field name="kit_qty_available" readonly="1"/>
+                                </group>
+                                <group string="Point of Sale">
+                                    <field name="pos_config_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Outline &amp; Notes">
+                            <field name="notes"
+                                   placeholder="Enter syllabus, deliverables, or consulting scope..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kairon_training_programs" model="ir.actions.act_window">
+        <field name="name">Training &amp; Solution Programs</field>
+        <field name="res_model">kairon.training.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Training or Business Solution Program
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_kairon_training_programs"
+              name="Programs &amp; Solutions"
+              parent="kairon_business_unit.menu_kairon_organization"
+              action="action_kairon_training_programs"
+              sequence="20"
+              groups="kairon_business_unit.group_kairon_business_user"/>
+
+</odoo>

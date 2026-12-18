@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_project_record_user,nexus.project.record.user,model_nexus_project_record,group_nexus_project_user,1,1,1,0
+access_nexus_project_record_manager,nexus.project.record.manager,model_nexus_project_record,group_nexus_project_manager,1,1,1,1
+access_nexus_project_wizard_user,nexus_project.wizard.user,model_nexus_project_wizard,group_nexus_project_user,1,1,1,1

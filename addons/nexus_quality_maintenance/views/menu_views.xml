@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_quality_maintenance" name="Quality &amp; Maintenance" sequence="70"/>
+    <menuitem id="menu_nexus_quality" name="Quality" parent="menu_nexus_quality_maintenance" sequence="10"/>
+    <menuitem id="menu_nexus_quality_inspection" name="Inspections" parent="menu_nexus_quality" action="action_nexus_quality_inspection" sequence="10"/>
+    <menuitem id="menu_nexus_quality_alert" name="Quality Alerts" parent="menu_nexus_quality" action="action_nexus_quality_alert" sequence="20"/>
+    <menuitem id="menu_nexus_maintenance" name="Maintenance" parent="menu_nexus_quality_maintenance" sequence="20"/>
+    <menuitem id="menu_nexus_equipment" name="Equipment" parent="menu_nexus_maintenance" action="action_nexus_equipment" sequence="10"/>
+    <menuitem id="menu_nexus_preventive_maintenance" name="Preventive Maintenance" parent="menu_nexus_maintenance" action="action_nexus_preventive_maintenance" sequence="20"/>
+</odoo>

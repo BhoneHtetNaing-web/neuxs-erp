@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_sales_root"
+              name="Nexus Sales"
+              sequence="60"
+              groups="group_nexus_sales_user"/>
+
+    <menuitem id="menu_nexus_sales_records"
+              name="Records"
+              parent="menu_nexus_sales_root"
+              action="action_nexus_sales_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_sales_wizard"
+              name="Batch Action"
+              parent="menu_nexus_sales_root"
+              action="action_nexus_sales_wizard"
+              sequence="20"
+              groups="group_nexus_sales_manager"/>
+</odoo>

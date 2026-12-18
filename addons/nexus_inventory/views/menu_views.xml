@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_inventory_root"
+              name="Nexus Inventory"
+              sequence="80"
+              groups="group_nexus_inventory_user"/>
+
+    <menuitem id="menu_nexus_inventory_records"
+              name="Records"
+              parent="menu_nexus_inventory_root"
+              action="action_nexus_inventory_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_inventory_wizard"
+              name="Batch Action"
+              parent="menu_nexus_inventory_root"
+              action="action_nexus_inventory_wizard"
+              sequence="20"
+              groups="group_nexus_inventory_manager"/>
+</odoo>

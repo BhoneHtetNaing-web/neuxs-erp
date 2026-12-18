@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nexus_helpdesk_wizard_form" model="ir.ui.view">
+        <field name="name">nexus.helpdesk.wizard.form</field>
+        <field name="model">nexus.helpdesk.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nexus Helpdesk Batch Action">
+                <group>
+                    <field name="action_type"/>
+                    <field name="notes"/>
+                </group>
+                <footer>
+                    <button name="action_execute" string="Execute" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nexus_helpdesk_wizard" model="ir.actions.act_window">
+        <field name="name">Nexus Helpdesk Batch Action</field>
+        <field name="res_model">nexus.helpdesk.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_nexus_helpdesk_record"/>
+    </record>
+</odoo>

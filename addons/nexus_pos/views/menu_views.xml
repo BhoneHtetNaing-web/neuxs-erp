@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_pos_root"
+              name="Nexus Pos"
+              sequence="100"
+              groups="group_nexus_pos_user"/>
+
+    <menuitem id="menu_nexus_pos_records"
+              name="Records"
+              parent="menu_nexus_pos_root"
+              action="action_nexus_pos_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_pos_wizard"
+              name="Batch Action"
+              parent="menu_nexus_pos_root"
+              action="action_nexus_pos_wizard"
+              sequence="20"
+              groups="group_nexus_pos_manager"/>
+</odoo>

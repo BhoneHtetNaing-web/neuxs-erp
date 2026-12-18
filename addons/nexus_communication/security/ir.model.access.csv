@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_communication_record_user,nexus.communication.record.user,model_nexus_communication_record,group_nexus_communication_user,1,1,1,0
+access_nexus_communication_record_manager,nexus.communication.record.manager,model_nexus_communication_record,group_nexus_communication_manager,1,1,1,1
+access_nexus_communication_wizard_user,nexus_communication.wizard.user,model_nexus_communication_wizard,group_nexus_communication_user,1,1,1,1

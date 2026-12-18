@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nexus_crm_record_user,nexus.crm.record.user,model_nexus_crm_record,group_nexus_crm_user,1,1,1,0
+access_nexus_crm_record_manager,nexus.crm.record.manager,model_nexus_crm_record,group_nexus_crm_manager,1,1,1,1
+access_nexus_crm_wizard_user,nexus_crm.wizard.user,model_nexus_crm_wizard,group_nexus_crm_user,1,1,1,1

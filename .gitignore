@@ -1,0 +1,15 @@
+.env
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+deployment/ssl/*.pem
+deployment/ssl/*.key
+*.dump
+*.log
+.DS_Store

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_kairon_business_unit_list" model="ir.ui.view">
+        <field name="name">kairon.business.unit.list</field>
+        <field name="model">kairon.business.unit</field>
+        <field name="arch" type="xml">
+            <list string="Business Units"
+                  decoration-success="state == 'active'"
+                  decoration-muted="state == 'closed'"
+                  decoration-warning="state == 'suspended'">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="unit_type"/>
+                <field name="manager_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="start_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kairon_business_unit_form" model="ir.ui.view">
+        <field name="name">kairon.business.unit.form</field>
+        <field name="model">kairon.business.unit</field>
+        <field name="arch" type="xml">
+            <form string="Business Unit">
+                <header>
+                    <button name="action_activate"
+                            type="object"
+                            string="Activate"
+                            class="btn-primary"
+                            invisible="state not in ('draft', 'suspended')"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+
+                    <button name="action_suspend"
+                            type="object"
+                            string="Suspend"
+                            invisible="state != 'active'"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+
+                    <button name="action_close"
+                            type="object"
+                            string="Close"
+                            invisible="state == 'closed'"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+
+                    <button name="action_reset_to_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            invisible="state in ('draft', 'active')"
+                            groups="kairon_business_unit.group_kairon_business_manager"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,active,suspended,closed"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="e.g. Corporate Training"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Business Information">
+                            <field name="code" readonly="1"/>
+                            <field name="unit_type"/>
+                            <field name="start_date"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+
+                        <group string="Management">
+                            <field name="manager_id"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"
+                                   placeholder="Describe this business unit..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kairon_business_unit_search" model="ir.ui.view">
+        <field name="name">kairon.business.unit.search</field>
+        <field name="model">kairon.business.unit</field>
+        <field name="arch" type="xml">
+            <search string="Search Business Units">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="manager_id"/>
+                <field name="unit_type"/>
+
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('state', '=', 'active')]"/>
+
+                <filter name="filter_draft"
+                        string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+
+                <filter name="filter_suspended"
+                        string="Suspended"
+                        domain="[('state', '=', 'suspended')]"/>
+
+                <separator/>
+
+                <filter name="group_type"
+                        string="Business Type"
+                        context="{'group_by': 'unit_type'}"/>
+
+                <filter name="group_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"/>
+
+                <filter name="group_manager"
+                        string="Manager"
+                        context="{'group_by': 'manager_id'}"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

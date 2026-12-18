@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_nexus_communication_root"
+              name="Nexus Communication"
+              sequence="150"
+              groups="group_nexus_communication_user"/>
+
+    <menuitem id="menu_nexus_communication_records"
+              name="Records"
+              parent="menu_nexus_communication_root"
+              action="action_nexus_communication_record"
+              sequence="10"/>
+
+    <menuitem id="menu_nexus_communication_wizard"
+              name="Batch Action"
+              parent="menu_nexus_communication_root"
+              action="action_nexus_communication_wizard"
+              sequence="20"
+              groups="group_nexus_communication_manager"/>
+</odoo>
